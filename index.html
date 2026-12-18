@@ -4,1429 +4,1313 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Feliz navidad y próspero año nuevo</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Tipografías redondeadas y acogedoras -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            frostLight: '#dcecf5',
-            frostBase: '#c8e2f0',
-            frostBorder: '#a8cbe0',
-            frostDeep: '#5d92b5',
-            slateCold: '#3b586d',
-            creamSoft: '#fdfefe',
-            pastelRose: '#e28fa1',
-            pastelBlush: '#f7e1e6',
-          },
-          fontFamily: {
-            display: ['"Fredoka"', 'ui-rounded', 'system-ui', 'sans-serif'],
-            body: ['"Nunito"', 'system-ui', '-apple-system', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Fondo celeste glacial liso y sereno */
-    body {
-      background: linear-gradient(180deg, #c8e2f0 0%, #d3e8f3 50%, #dcecf5 100%);
-      color: #3b586d;
-      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
+    :root {
+      --bg-top: #dff4ff;
+      --bg-mid: #cbeeff;
+      --bg-bot: #eef9ff;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: #ffffff;
+      --text-main: #1b435c;
+      --text-soft: #436c87;
+      --accent: #3d9ad4;
+      --accent-dark: #2573a8;
+      --locked-bg: rgba(235, 248, 255, 0.8);
+      --shadow: 0 10px 26px rgba(37, 115, 168, 0.14);
+      --radius: 22px;
     }
 
-    /* Pocos detalles blancos sutiles */
-    .frost-accent {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      position: relative;
+      overflow-x: hidden;
+      padding: 28px 16px 64px;
+    }
+
+    /* Fondo sutil blanco */
+    .bg-flakes {
       position: fixed;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
-      color: rgba(255, 255, 255, 0.72);
-      user-select: none;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.75) 2px, transparent 2.5px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.5) 1.5px, transparent 2px);
+      background-size: 90px 90px, 55px 55px;
+      background-position: 0 0, 28px 32px;
     }
 
-    /* Tarjetas redondeadas con sombra invernal limpia */
-    .advent-card {
-      border: 2px solid #b8d6e8;
-      box-shadow: 0 5px 0 #b5d3e5, 0 12px 24px -10px rgba(59, 88, 109, 0.14);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .advent-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 9px 0 #b5d3e5, 0 16px 26px -10px rgba(59, 88, 109, 0.2);
-    }
-
-    .advent-card:active {
-      transform: translateY(1px);
-      box-shadow: 0 3px 0 #b5d3e5;
-    }
-
-    .advent-card-unlocked {
-      border-color: #8ebcd8;
-      box-shadow: 0 5px 0 #9ec7e0, 0 12px 24px -8px rgba(93, 146, 181, 0.22);
-    }
-
-    .pixel-art {
-      shape-rendering: crispEdges;
-      image-rendering: pixelated;
-    }
-
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .animate-pop {
-      animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    #effectsCanvas {
+    #fx-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 60;
+      z-index: 30;
     }
 
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #dcecf5; }
-    ::-webkit-scrollbar-thumb { background: #a8cbe0; border-radius: 9999px; }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 26px;
+      position: relative;
+    }
+
+    .secret-heart {
+      position: absolute;
+      top: 0;
+      right: 4px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px solid #fff;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #6bb2dc;
+      font-size: 16px;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+      box-shadow: 0 4px 12px rgba(37, 115, 168, 0.12);
+    }
+
+    .secret-heart:hover {
+      transform: scale(1.1);
+      background: #fff;
+      color: #e66a8f;
+    }
+
+    .secret-heart.active {
+      background: #ffe3ec;
+      color: #d94a77;
+      border-color: #ffb8ce;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #fff;
+      color: var(--accent-dark);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(37, 115, 168, 0.08);
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      color: #16496b;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .clock-bar {
+      margin-top: 14px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px solid #fff;
+      border-radius: 16px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      box-shadow: 0 4px 14px rgba(37, 115, 168, 0.09);
+    }
+
+    .admin-banner {
+      display: none;
+      margin: 14px auto 0;
+      max-width: 600px;
+      background: #fff5f8;
+      border: 2px solid #ffb8ce;
+      color: #8a284b;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-banner.show {
+      display: flex;
+    }
+
+    .btn-small {
+      border: none;
+      background: #d94a77;
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .btn-small.secondary {
+      background: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .day-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 210px;
+    }
+
+    .day-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(37, 115, 168, 0.2);
+    }
+
+    .day-card.locked {
+      background: var(--locked-bg);
+      opacity: 0.9;
+    }
+
+    .day-card.day-31 {
+      grid-column: 1 / -1;
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .day-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .pixel-icon-wrap {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px auto 10px;
+      background: rgba(215, 240, 255, 0.7);
+      border: 2px solid #fff;
+      border-radius: 16px;
+      box-shadow: inset 0 2px 6px rgba(37, 115, 168, 0.08);
+    }
+
+    .pixel-icon {
+      width: 40px;
+      height: 40px;
+      image-rendering: pixelated;
+      shape-rendering: crispEdges;
+    }
+
+    .card-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .card-status {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      background: rgba(220, 241, 255, 0.9);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+
+    .card-status.unlocked {
+      background: #d8f5e5;
+      color: #1f6b45;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d2ebfa;
+      color: var(--accent-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 48, 71, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #f5fbff;
+      border: 3px solid #fff;
+      border-radius: 26px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 22px 26px;
+      box-shadow: 0 20px 50px rgba(13, 45, 69, 0.3);
+      position: relative;
+      animation: popIn 0.24s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #dff1fc;
+      color: #1c4c6b;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.55rem;
+      color: #16496b;
+      margin-top: 6px;
+    }
+
+    .modal-date {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .special-deco {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 10px 0 14px;
+    }
+
+    .pixel-2027 {
+      display: inline-flex;
+      gap: 8px;
+      background: linear-gradient(135deg, #1b435c, #2c6d96);
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 2px solid #fff;
+      box-shadow: 0 8px 20px rgba(27, 67, 92, 0.25);
+    }
+
+    /* Carrusel */
+    .carousel {
+      position: relative;
+      background: #e6f4fd;
+      border: 2px solid #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      margin: 14px 0 16px;
+      box-shadow: inset 0 2px 8px rgba(37, 115, 168, 0.08);
+    }
+
+    .carousel-img-wrap {
+      width: 100%;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e6f4fd;
+      cursor: zoom-in;
+    }
+
+    .carousel-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.88);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+
+    .carousel-counter {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(22, 73, 107, 0.72);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 0;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #b5dcf5;
+      cursor: pointer;
+      border: none;
+    }
+
+    .dot.active {
+      background: var(--accent-dark);
+      transform: scale(1.15);
+    }
+
+    .modal-text {
+      background: #fff;
+      border: 2px solid #dff1fc;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      white-space: pre-line;
+      text-align: left;
+    }
+
+    .empty-photo-note {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-soft);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Editor dentro del modal (solo con 3579) */
+    .editor-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 2px dashed #b9ddf2;
+      display: none;
+    }
+
+    .editor-box.show {
+      display: block;
+    }
+
+    .editor-box label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin: 10px 0 4px;
+      color: var(--accent-dark);
+    }
+
+    .editor-box input[type="text"],
+    .editor-box textarea {
+      width: 100%;
+      border: 2px solid #c9e6f8;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    .editor-box textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .editor-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 24, 36, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Modal PIN */
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      font-size: 1.6rem;
+      letter-spacing: 0.35em;
+      padding: 10px;
+      border: 2.5px solid #bfe0f5;
+      border-radius: 14px;
+      margin: 12px 0;
+      font-family: 'Fredoka', sans-serif;
+      color: var(--accent-dark);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b435c;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 80;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
   </style>
 </head>
-<body class="selection:bg-frostBorder/50 selection:text-slateCold">
+<body>
+  <div class="bg-flakes"></div>
+  <canvas id="fx-canvas"></canvas>
 
-  <!-- Detalles blancos sutiles del fondo -->
-  <div class="frost-accent top-10 left-[8%] opacity-80">
-    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-      <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
-    </svg>
-  </div>
-  <div class="frost-accent top-28 right-[10%] opacity-65">
-    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2l2 7 7 2-7 2-2 7-2-7-7-2 7-2 2-7z"/>
-    </svg>
-  </div>
-  <div class="frost-accent bottom-24 left-[6%] opacity-60">
-    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/>
-    </svg>
-  </div>
-  <div class="frost-accent bottom-14 right-[7%] opacity-75">
-    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-      <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
-    </svg>
-  </div>
-  <div class="frost-accent top-1/2 left-[3%] w-2 h-2 rounded-full bg-white/60"></div>
-  <div class="frost-accent top-1/3 right-[4%] w-2.5 h-2.5 rounded-full bg-white/50"></div>
-
-  <!-- Canvas de efectos (Nieve, Confeti, Fuegos Artificiales) -->
-  <canvas id="effectsCanvas"></canvas>
-
-  <!-- Botón discreto de corazón redondeado en la esquina superior derecha -->
-  <button
-    id="secretHeartBtn"
-    title="Modo Edición / Prueba"
-    aria-label="Abrir modo edición y prueba"
-    class="fixed top-4 right-4 z-40 p-2.5 rounded-full bg-white/85 hover:bg-pastelBlush border-2 border-white shadow-sm backdrop-blur-sm transition-all duration-200 hover:scale-110 active:scale-95 flex items-center gap-1.5"
-  >
-    <svg class="w-5 h-5 text-pastelRose" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 20.5c-.4 0-.8-.15-1.1-.42C6.4 16.03 3 12.95 3 9.2 3 6.32 5.24 4 8.05 4c1.61 0 3.16.77 3.95 2 .79-1.23 2.34-2 3.95-2C18.76 4 21 6.32 21 9.2c0 3.75-3.4 6.83-7.9 10.88-.3.27-.7.42-1.1.42z"/>
-    </svg>
-    <span id="editBadgeText" class="hidden font-display text-xs font-semibold text-slateCold pr-1">Editar</span>
-  </button>
-
-  <!-- Contenido Principal -->
-  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-
-    <!-- Banner cuando el Modo Prueba y Edición está activo -->
-    <div id="testModeBanner" class="hidden mb-6 mx-auto max-w-xl bg-white/85 border-2 border-[#eac0ca] rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
-      <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#7c4d58]">
-        <span>💗</span>
-        <span>Modo Prueba y Edición activo</span>
+  <div class="container">
+    <header>
+      <button id="heart-btn" class="secret-heart" title="Modo edición / prueba">❤</button>
+      <div class="badge-top">25 al 31 de Diciembre · 2026</div>
+      <h1>Feliz navidad y próspero año nuevo</h1>
+      <p class="subtitle">7 días de recuerdos bonitos para despedir el 2026 ❄️</p>
+      <div class="clock-bar">
+        <span id="chile-clock">Cargando hora de Chile...</span>
       </div>
-      <button
-        id="exitTestModeBtn"
-        class="text-xs font-display font-semibold bg-pastelBlush hover:bg-[#f2cfd7] text-[#7c4d58] px-3 py-1.5 rounded-xl transition"
-      >
-        Salir
-      </button>
-    </div>
-
-    <!-- Encabezado -->
-    <header class="text-center mb-10 sm:mb-12">
-      <div class="inline-flex items-center gap-2 mb-4 bg-white/75 border border-white px-4 py-1.5 rounded-full shadow-sm">
-        <span class="text-sm">❄️</span>
-        <span class="font-display text-xs sm:text-sm tracking-wide uppercase text-frostDeep font-semibold">
-          25 — 31 Diciembre 2026
-        </span>
-        <span class="text-sm">✨</span>
-      </div>
-
-      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-slateCold drop-shadow-[0_2px_0_rgba(255,255,255,0.85)] mb-4">
-        Feliz navidad y próspero año nuevo
-      </h1>
-
-      <p class="text-base sm:text-lg text-slateCold/85 max-w-xl mx-auto font-semibold leading-relaxed">
-        7 días de recuerdos antes de recibir el nuevo año. Cada día se abre a las
-        <span class="text-frostDeep font-extrabold">00:00 hrs</span> (hora de Chile)
-      </p>
-
-      <!-- Reloj de Chile -->
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs text-slateCold/80 font-bold">
-        <div class="inline-flex items-center gap-2 bg-white/80 border border-white px-3.5 py-1.5 rounded-full shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-frostDeep animate-pulse"></span>
-          <span>Hora en Chile: <strong id="chileClock" class="text-slateCold">--:--:--</strong></span>
+      <div id="admin-banner" class="admin-banner">
+        <span>✨ Modo prueba y edición activo (código 3579)</span>
+        <div style="display:flex; gap:8px;">
+          <button id="reset-local-btn" class="btn-small secondary" type="button">Restaurar textos/fotos originales</button>
+          <button id="exit-admin-btn" class="btn-small" type="button">Salir</button>
         </div>
       </div>
     </header>
 
-    <!-- Grilla de 7 cajitas -->
-    <section aria-label="Calendario de 7 días" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-      <div id="calendarGrid" class="contents"></div>
-    </section>
+    <main id="calendar-grid" class="grid"></main>
 
-    <footer class="mt-14 text-center text-xs sm:text-sm text-slateCold/75 font-semibold">
-      <div class="inline-flex items-center gap-2 bg-white/65 border border-white px-4 py-2 rounded-full shadow-sm">
-        <span>Hecho con cariño para despedir el 2026</span>
-        <span class="text-pastelRose">♥</span>
-      </div>
+    <footer>
+      Hecho con cariño para cerrar este 2026 💙
     </footer>
-  </main>
-
-  <!-- Notificación Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] hidden">
-    <div class="bg-slateCold text-white px-5 py-2.5 rounded-2xl shadow-lg border-2 border-frostBorder text-sm font-bold">
-      <span id="toastText">Listo</span>
-    </div>
   </div>
 
-  <!-- MODAL 1: Ver Recuerdo -->
-  <div id="memoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2c4659]/45 backdrop-blur-sm">
-    <div class="animate-pop relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-creamSoft rounded-3xl border-[3px] border-frostBorder shadow-2xl p-6 sm:p-7">
-      <button id="closeMemoryModalBtn" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-frostLight hover:bg-frostBase text-slateCold font-display font-bold text-sm flex items-center justify-center border border-frostBorder transition" aria-label="Cerrar">
-        ✕
-      </button>
-
-      <div class="flex items-center gap-2.5 mb-3">
-        <div id="modalPixelIcon" class="w-10 h-10 rounded-xl bg-frostLight border border-frostBorder flex items-center justify-center shrink-0"></div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="modalDayBadge" class="font-display font-semibold text-xs bg-frostLight text-slateCold px-3 py-1 rounded-full border border-frostBorder">
-            25 DE DICIEMBRE
-          </span>
-          <span id="modalSpecialTag" class="hidden font-display font-semibold text-[11px] bg-pastelBlush text-[#7c4d58] px-2.5 py-1 rounded-full border border-[#e8b4bf]">
-            ESPECIAL
-          </span>
-        </div>
+  <!-- Modal de día -->
+  <div id="day-modal" class="modal-backdrop">
+    <div class="modal">
+      <button class="modal-close" id="close-day-modal" type="button">×</button>
+      <div class="modal-header">
+        <div id="modal-icon-wrap" class="pixel-icon-wrap"></div>
+        <div id="modal-date" class="modal-date"></div>
+        <h2 id="modal-title"></h2>
       </div>
 
-      <h2 id="modalTitle" class="font-display text-xl sm:text-2xl font-bold text-slateCold mb-4 pr-8 leading-snug">
-        Título del recuerdo
-      </h2>
+      <div id="modal-special-deco" class="special-deco" style="display:none;"></div>
 
-      <!-- Decoración Día 25: Árbol de Navidad y Muñeco de Nieve -->
-      <div id="christmasDecorWrap" class="hidden mb-5 rounded-2xl bg-gradient-to-r from-[#e5f3fb] via-white to-[#edf7f2] border-2 border-frostBorder/70 p-3.5 flex items-center justify-around gap-3 shadow-inner">
-        <div class="flex flex-col items-center gap-1">
-          <svg class="w-14 h-14 drop-shadow-sm" viewBox="0 0 64 64" fill="none">
-            <rect x="27" y="47" width="10" height="10" rx="2.5" fill="#b79680"/>
-            <path d="M32 10L15 30h34L32 10z" fill="#9bc7ae" stroke="#7ea992" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M32 20L12 40h40L32 20z" fill="#89bca0" stroke="#6f9e85" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M32 30L9 50h46L32 30z" fill="#7ab093" stroke="#619479" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="32" cy="9" r="4.5" fill="#f7d688" stroke="#e4bd67" stroke-width="1.5"/>
-            <circle cx="26" cy="27" r="2.8" fill="#f3b6c3"/>
-            <circle cx="38" cy="29" r="2.6" fill="#f7dfb6"/>
-            <circle cx="23" cy="39" r="2.8" fill="#c6e2f6"/>
-            <circle cx="34" cy="38" r="2.8" fill="#f3b6c3"/>
-            <circle cx="43" cy="43" r="2.6" fill="#f7dfb6"/>
-          </svg>
-          <span class="text-[11px] font-bold text-[#619479]">Árbol navideño</span>
-        </div>
-        <div class="text-center px-1">
-          <span class="block text-lg leading-none mb-1">❄️</span>
-          <span class="text-[11px] font-bold text-slateCold/80 leading-tight block">¡Felices<br/>fiestas!</span>
-        </div>
-        <div class="flex flex-col items-center gap-1">
-          <svg class="w-14 h-14 drop-shadow-sm" viewBox="0 0 64 64" fill="none">
-            <path d="M18 39L9 32M46 39L55 32" stroke="#a68773" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="32" cy="44" r="13" fill="#ffffff" stroke="#b8d5ea" stroke-width="2.2"/>
-            <circle cx="32" cy="24" r="9.5" fill="#ffffff" stroke="#b8d5ea" stroke-width="2.2"/>
-            <rect x="22.5" y="31" width="19" height="5" rx="2.5" fill="#f1aebc" stroke="#de91a2" stroke-width="1.4"/>
-            <path d="M35 35l4 10h-5l-2.5-10h3.5z" fill="#f1aebc" stroke="#de91a2" stroke-width="1.2" stroke-linejoin="round"/>
-            <rect x="21" y="14" width="22" height="3.5" rx="1.75" fill="#5b7c96"/>
-            <rect x="25" y="6" width="14" height="9" rx="2.5" fill="#6c9ec2"/>
-            <rect x="25" y="12" width="14" height="2.4" fill="#f3b6c3"/>
-            <circle cx="28.5" cy="22.5" r="1.4" fill="#4f6d84"/>
-            <circle cx="35.5" cy="22.5" r="1.4" fill="#4f6d84"/>
-            <path d="M32 24.5l6.5 1.8-6.5 1.8v-3.6z" fill="#f2a66f"/>
-            <circle cx="32" cy="41.5" r="1.6" fill="#6c9ec2"/>
-            <circle cx="32" cy="47.5" r="1.6" fill="#6c9ec2"/>
-          </svg>
-          <span class="text-[11px] font-bold text-frostDeep">Muñeco de nieve</span>
-        </div>
-      </div>
+      <div id="modal-carousel-area"></div>
 
-      <!-- Decoración Día 31: Pixel Art "2027" -->
-      <div id="newYear2027DecorWrap" class="hidden mb-5 rounded-2xl bg-gradient-to-r from-[#cfe6f5] via-[#e7f3fa] to-[#f8ecd6] border-2 border-frostBorder p-4 flex flex-col items-center justify-center gap-2 shadow-inner">
-        <span class="text-[11px] font-bold tracking-wider uppercase text-frostDeep">✨ Bienvenido ✨</span>
-        <svg class="w-full max-w-[260px] h-auto pixel-art drop-shadow-[0_2px_0_rgba(59,88,109,0.18)]" viewBox="0 0 38 14" role="img" aria-label="2027 en pixel art">
-          <rect x="2" y="2" width="1" height="1" fill="#f7d688"/>
-          <rect x="1" y="3" width="3" height="1" fill="#ffffff"/>
-          <rect x="2" y="4" width="1" height="1" fill="#f7d688"/>
-          <rect x="35" y="1" width="1" height="1" fill="#ffffff"/>
-          <rect x="34" y="2" width="3" height="1" fill="#f7d688"/>
-          <rect x="35" y="3" width="1" height="1" fill="#ffffff"/>
-          <rect x="3" y="10" width="1" height="1" fill="#9ecae8"/>
-          <rect x="34" y="10" width="1" height="1" fill="#f3b6c3"/>
-          <g fill="#7aa6c8" opacity="0.35" transform="translate(0.5, 0.5)">
-            <rect x="6" y="4" width="4" height="1"/><rect x="10" y="5" width="1" height="2"/><rect x="7" y="7" width="3" height="1"/><rect x="6" y="8" width="1" height="2"/><rect x="6" y="10" width="5" height="1"/>
-            <rect x="13" y="4" width="3" height="1"/><rect x="12" y="5" width="1" height="5"/><rect x="16" y="5" width="1" height="5"/><rect x="13" y="10" width="3" height="1"/>
-            <rect x="19" y="4" width="4" height="1"/><rect x="23" y="5" width="1" height="2"/><rect x="20" y="7" width="3" height="1"/><rect x="19" y="8" width="1" height="2"/><rect x="19" y="10" width="5" height="1"/>
-            <rect x="26" y="4" width="5" height="1"/><rect x="30" y="5" width="1" height="1"/><rect x="29" y="6" width="1" height="1"/><rect x="28" y="7" width="1" height="2"/><rect x="27" y="9" width="1" height="2"/>
-          </g>
-          <g fill="#e8b85c"><rect x="6" y="4" width="4" height="1"/><rect x="10" y="5" width="1" height="2"/><rect x="7" y="7" width="3" height="1"/><rect x="6" y="8" width="1" height="2"/><rect x="6" y="10" width="5" height="1"/></g>
-          <g fill="#ffffff"><rect x="13" y="4" width="3" height="1"/><rect x="12" y="5" width="1" height="5"/><rect x="16" y="5" width="1" height="5"/><rect x="13" y="10" width="3" height="1"/></g>
-          <g fill="#6ca8d4"><rect x="19" y="4" width="4" height="1"/><rect x="23" y="5" width="1" height="2"/><rect x="20" y="7" width="3" height="1"/><rect x="19" y="8" width="1" height="2"/><rect x="19" y="10" width="5" height="1"/></g>
-          <g fill="#e8b85c"><rect x="26" y="4" width="5" height="1"/><rect x="30" y="5" width="1" height="1"/><rect x="29" y="6" width="1" height="1"/><rect x="28" y="7" width="1" height="2"/><rect x="27" y="9" width="1" height="2"/></g>
-        </svg>
-      </div>
+      <div id="modal-text" class="modal-text"></div>
 
-      <!-- Carrusel de imágenes -->
-      <div id="modalImageWrap" class="hidden mb-5">
-        <div class="relative rounded-2xl overflow-hidden border-2 border-frostBorder/70 bg-frostLight shadow-inner">
-          <img
-            id="modalImage"
-            src=""
-            alt="Foto del recuerdo"
-            class="w-full max-h-80 object-cover cursor-zoom-in"
-          />
-          <span
-            id="modalImageCounter"
-            class="hidden absolute top-2.5 right-2.5 bg-slateCold/80 backdrop-blur-sm text-white font-display font-semibold text-xs px-2.5 py-1 rounded-full shadow-sm"
-          >
-            1 / 1
-          </span>
-          <button
-            type="button"
-            id="prevImageBtn"
-            aria-label="Foto anterior"
-            class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slateCold border-2 border-frostBorder shadow-md flex items-center justify-center transition active:scale-95"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <button
-            type="button"
-            id="nextImageBtn"
-            aria-label="Foto siguiente"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slateCold border-2 border-frostBorder shadow-md flex items-center justify-center transition active:scale-95"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-        </div>
-        <div id="modalImageDots" class="hidden flex items-center justify-center gap-1.5 mt-2.5"></div>
-      </div>
-
-      <!-- Texto del recuerdo -->
-      <div id="modalText" class="text-sm sm:text-base text-slateCold/90 leading-relaxed whitespace-pre-line font-semibold bg-frostLight/70 rounded-2xl p-4 border border-frostBorder/50">
-        Aquí aparecerá el recuerdo de este día...
-      </div>
-
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <button id="replayEffectBtn" class="text-xs font-display font-semibold bg-frostLight hover:bg-frostBase text-slateCold px-3.5 py-2 rounded-xl border border-frostBorder transition">
-          Ver efecto de nuevo
-        </button>
-        <button id="editFromMemoryBtn" class="hidden text-xs font-display font-semibold bg-pastelBlush hover:bg-[#f2cfd7] text-[#7c4d58] px-3.5 py-2 rounded-xl border border-[#e3a8b5] transition ml-auto">
-          Editar este día
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 2: Código Secreto (3579) -->
-  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2c4659]/45 backdrop-blur-sm">
-    <div class="animate-pop relative w-full max-w-sm bg-creamSoft rounded-3xl border-[3px] border-frostBorder shadow-2xl p-6 text-center">
-      <button id="closeAuthModalBtn" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-xl bg-frostLight hover:bg-frostBase text-slateCold font-display font-bold text-xs flex items-center justify-center border border-frostBorder transition" aria-label="Cerrar">
-        ✕
-      </button>
-
-      <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-pastelBlush border-2 border-[#e8b4bf] flex items-center justify-center">
-        <svg class="w-6 h-6 text-pastelRose" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 20.5c-.4 0-.8-.15-1.1-.42C6.4 16.03 3 12.95 3 9.2 3 6.32 5.24 4 8.05 4c1.61 0 3.16.77 3.95 2 .79-1.23 2.34-2 3.95-2C18.76 4 21 6.32 21 9.2c0 3.75-3.4 6.83-7.9 10.88-.3.27-.7.42-1.1.42z"/>
-        </svg>
-      </div>
-
-      <h2 class="font-display text-lg font-bold text-slateCold mb-1">Modo Edición</h2>
-      <p class="text-xs sm:text-sm text-slateCold/75 font-semibold mb-4">
-        Ingresa el código para activar el modo prueba y editar los 7 días.
-      </p>
-
-      <form id="authForm" class="space-y-3">
-        <input
-          id="secretCodeInput"
-          type="password"
-          inputmode="numeric"
-          maxlength="8"
-          placeholder="••••"
-          autocomplete="off"
-          class="w-full text-center font-display text-xl tracking-[0.4em] bg-frostLight border-2 border-frostBorder focus:border-frostDeep focus:outline-none rounded-2xl py-2.5 text-slateCold"
-        />
-        <p id="authError" class="hidden text-xs font-bold text-[#c26378]">
-          Código incorrecto, intenta nuevamente.
+      <div id="editor-box" class="editor-box">
+        <p style="font-size:0.82rem; color:#436c87; font-weight:700;">
+          Nota: Las ediciones hechas aquí se guardan solo en este navegador (modo local).
         </p>
-        <button
-          type="submit"
-          class="w-full font-display font-semibold text-sm bg-frostDeep hover:bg-[#4e80a1] text-white py-3 rounded-2xl shadow-sm transition active:scale-[0.98]"
-        >
-          Entrar
-        </button>
-      </form>
+        <label for="edit-title">Título del día</label>
+        <input type="text" id="edit-title" />
+        <label for="edit-text">Texto / mensaje</label>
+        <textarea id="edit-text"></textarea>
+        <label for="edit-files">Agregar fotos desde este dispositivo</label>
+        <input type="file" id="edit-files" accept="image/*" multiple />
+        <div class="editor-actions">
+          <button id="save-edit-btn" class="btn-small secondary" type="button">Guardar cambios locales</button>
+          <button id="clear-photos-btn" class="btn-small" type="button">Quitar fotos agregadas</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- MODAL 3: Editor de Recuerdos -->
-  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2c4659]/45 backdrop-blur-sm">
-    <div class="animate-pop relative w-full max-w-xl max-h-[92vh] overflow-y-auto bg-creamSoft rounded-3xl border-[3px] border-frostBorder shadow-2xl p-6">
-      <button id="closeEditModalBtn" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-frostLight hover:bg-frostBase text-slateCold font-display font-bold text-sm flex items-center justify-center border border-frostBorder transition" aria-label="Cerrar">
-        ✕
-      </button>
-
-      <h2 class="font-display text-lg font-bold text-slateCold mb-1 pr-8">Editar recuerdo</h2>
-      <p class="text-xs text-slateCold/75 font-semibold mb-4">
-        Los cambios se guardan en este navegador de forma segura.
-      </p>
-
-      <div id="editDayTabs" class="flex flex-wrap gap-1.5 mb-5"></div>
-
-      <form id="editForm" class="space-y-4">
-        <div>
-          <label for="editTitleInput" class="block text-xs font-bold text-slateCold mb-1.5">Título del recuerdo</label>
-          <input
-            id="editTitleInput"
-            type="text"
-            placeholder="Ej: Un momento inolvidable..."
-            class="w-full bg-frostLight/80 border-2 border-frostBorder focus:border-frostDeep focus:outline-none rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-slateCold"
-          />
-        </div>
-
-        <div>
-          <label for="editTextInput" class="block text-xs font-bold text-slateCold mb-1.5">Mensaje / Recuerdo</label>
-          <textarea
-            id="editTextInput"
-            rows="4"
-            placeholder="Escribe aquí tu recuerdo especial..."
-            class="w-full bg-frostLight/80 border-2 border-frostBorder focus:border-frostDeep focus:outline-none rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-slateCold resize-y"
-          ></textarea>
-        </div>
-
-        <div class="bg-frostLight/55 border-2 border-dashed border-frostBorder rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-xs font-bold text-slateCold block">Fotos del recuerdo</span>
-              <span id="editImagesCount" class="text-[11px] font-semibold text-frostDeep">0 fotos</span>
-            </div>
-            <label class="cursor-pointer inline-flex items-center gap-1.5 font-display font-semibold text-xs bg-white hover:bg-frostLight text-slateCold px-3.5 py-2 rounded-xl border border-frostBorder transition shadow-sm">
-              <span>+ Subir fotos</span>
-              <input id="editImageFile" type="file" accept="image/*" multiple class="hidden" />
-            </label>
-          </div>
-
-          <div class="flex gap-2">
-            <input
-              id="editImageUrlInput"
-              type="url"
-              placeholder="O pega una URL de imagen (https://...)"
-              class="flex-1 min-w-0 bg-white border border-frostBorder focus:border-frostDeep focus:outline-none rounded-xl px-3 py-2 text-xs font-semibold text-slateCold"
-            />
-            <button
-              type="button"
-              id="addImageUrlBtn"
-              class="shrink-0 font-display font-semibold text-xs bg-frostDeep hover:bg-[#4e80a1] text-white px-3.5 py-2 rounded-xl transition active:scale-95"
-            >
-              Agregar
-            </button>
-          </div>
-
-          <div id="editImagePreviewWrap" class="hidden space-y-2">
-            <div id="editImagePreviewGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-          </div>
-
-          <p class="text-[11px] text-slateCold/70 font-semibold">
-            Las fotos subidas se comprimen automáticamente para que carguen rápido.
-          </p>
-        </div>
-
-        <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button
-            type="button"
-            id="cancelEditBtn"
-            class="font-display font-semibold text-xs bg-frostLight hover:bg-frostBase text-slateCold px-4 py-2.5 rounded-2xl border border-frostBorder transition"
-          >
-            Cerrar
-          </button>
-          <button
-            type="submit"
-            id="saveMemoryBtn"
-            class="font-display font-semibold text-xs bg-frostDeep hover:bg-[#4e80a1] text-white px-5 py-2.5 rounded-2xl shadow-sm transition active:scale-95"
-          >
-            Guardar cambios
-          </button>
-        </div>
-      </form>
+  <!-- Modal de código secreto -->
+  <div id="pin-modal" class="modal-backdrop">
+    <div class="modal" style="max-width:340px; text-align:center;">
+      <button class="modal-close" id="close-pin-modal" type="button">×</button>
+      <h2 style="font-family:'Fredoka',sans-serif; color:#16496b;">Código secreto</h2>
+      <p style="color:#436c87; font-size:0.9rem; margin-top:6px;">Ingresa el código para activar el modo prueba y edición.</p>
+      <input type="password" id="pin-input" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" />
+      <button id="pin-submit" class="btn-primary" type="button">Entrar</button>
     </div>
   </div>
 
-  <!-- MODAL 4: Lightbox para ver foto ampliada -->
-  <div id="lightboxModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-[#1c2f3d]/85 backdrop-blur-sm">
-    <button
-      id="closeLightboxBtn"
-      class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slateCold font-display font-bold text-sm flex items-center justify-center shadow-lg transition"
-      aria-label="Cerrar vista ampliada"
-    >
-      ✕
-    </button>
-    <img id="lightboxImage" src="" alt="Foto ampliada" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl border-2 border-white/40 object-contain" />
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <button id="lightbox-close" class="lightbox-close" type="button">×</button>
+    <img id="lightbox-img" src="" alt="Foto ampliada" />
   </div>
 
-  <!-- JavaScript clásico: instantáneo, autónomo y sin bloqueos -->
+  <div id="toast" class="toast"></div>
+
   <script>
     (function () {
-      "use strict";
+      const STORAGE_KEY = 'calendario_adviento_2026_v3';
+      const SECRET_CODE = '3579';
 
-      const SECRET_CODE = "3579";
-      const DAYS = [25, 26, 27, 28, 29, 30, 31];
-      const YEAR = 2026;
-      const TIMEZONE = "America/Santiago";
-      const LOCAL_STORAGE_KEY = "calendario_adviento_2026_v3";
+      // Íconos pixel art en SVG limpio
+      const PIXEL_ICONS = {
+        25: `<svg class="pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect x="7" y="1" width="2" height="14" fill="#4db3e6"/>
+          <rect x="1" y="7" width="14" height="2" fill="#4db3e6"/>
+          <rect x="3" y="3" width="2" height="2" fill="#7fd3fa"/>
+          <rect x="11" y="3" width="2" height="2" fill="#7fd3fa"/>
+          <rect x="3" y="11" width="2" height="2" fill="#7fd3fa"/>
+          <rect x="11" y="11" width="2" height="2" fill="#7fd3fa"/>
+          <rect x="5" y="5" width="6" height="6" fill="#2c8cc4"/>
+          <rect x="6" y="6" width="4" height="4" fill="#b8ecff"/>
+          <rect x="7" y="7" width="2" height="2" fill="#ffffff"/>
+        </svg>`,
+        26: `<svg class="pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect x="6" y="2" width="8" height="2" fill="#5e6ad2"/>
+          <rect x="6" y="4" width="2" height="7" fill="#5e6ad2"/>
+          <rect x="12" y="4" width="2" height="6" fill="#5e6ad2"/>
+          <rect x="6" y="5" width="8" height="1" fill="#8d99f5"/>
+          <rect x="3" y="10" width="5" height="4" fill="#3a44a8"/>
+          <rect x="4" y="11" width="2" height="1" fill="#a8b2ff"/>
+          <rect x="9" y="9" width="5" height="4" fill="#3a44a8"/>
+          <rect x="10" y="10" width="2" height="1" fill="#a8b2ff"/>
+        </svg>`,
+        27: `<svg class="pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect x="1" y="2" width="14" height="4" fill="#74acdf"/>
+          <rect x="1" y="6" width="14" height="4" fill="#ffffff"/>
+          <rect x="1" y="10" width="14" height="4" fill="#74acdf"/>
+          <rect x="7" y="7" width="2" height="2" fill="#f6b40e"/>
+          <rect x="1" y="2" width="14" height="12" fill="none" stroke="#3c73a8" stroke-width="0.6"/>
+        </svg>`,
+        28: `<svg class="pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect x="4" y="2" width="8" height="12" fill="#e6a817"/>
+          <rect x="2" y="4" width="12" height="8" fill="#e6a817"/>
+          <rect x="4" y="3" width="8" height="10" fill="#ffd23f"/>
+          <rect x="3" y="4" width="10" height="8" fill="#ffd23f"/>
+          <rect x="7" y="4" width="2" height="8" fill="#c98700"/>
+          <rect x="5" y="5" width="6" height="1" fill="#c98700"/>
+          <rect x="5" y="7" width="6" height="2" fill="#c98700"/>
+          <rect x="5" y="10" width="6" height="1" fill="#c98700"/>
+        </svg>`,
+        29: `<svg class="pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect x="7" y="1" width="2" height="2" fill="#ff9f1c"/>
+          <rect x="7" y="3" width="2" height="3" fill="#ff5d8f"/>
+          <rect x="3" y="6" width="10" height="3" fill="#fff0f5"/>
+          <rect x="3" y="7" width="2" height="2" fill="#ffc2d4"/>
+          <rect x="7" y="7" width="2" height="2" fill="#ffc2d4"/>
+          <rect x="11" y="7" width="2" height="2" fill="#ffc2d4"/>
+          <rect x="2" y="9" width="12" height="5" fill="#d48c59"/>
+          <rect x="2" y="11" width="12" height="1" fill="#ff8fab"/>
+          <rect x="1" y="14" width="14" height="1" fill="#9bc9e6"/>
+        </svg>`,
+        30: `<svg class="pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect x="3" y="3" width="4" height="3" fill="#f25c84"/>
+          <rect x="9" y="3" width="4" height="3" fill="#f25c84"/>
+          <rect x="2" y="4" width="12" height="4" fill="#f25c84"/>
+          <rect x="3" y="8" width="10" height="2" fill="#f25c84"/>
+          <rect x="5" y="10" width="6" height="2" fill="#e03a68"/>
+          <rect x="7" y="12" width="2" height="2" fill="#e03a68"/>
+          <rect x="4" y="4" width="2" height="2" fill="#ffb3c6"/>
+        </svg>`,
+        31: `<svg class="pixel-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect x="7" y="1" width="2" height="2" fill="#f0b429"/>
+          <rect x="6" y="3" width="4" height="2" fill="#d4941a"/>
+          <rect x="4" y="5" width="8" height="9" fill="#e63946"/>
+          <rect x="3" y="6" width="10" height="7" fill="#e63946"/>
+          <rect x="3" y="8" width="10" height="2" fill="#ffd166"/>
+          <rect x="5" y="6" width="2" height="2" fill="#ff8a93"/>
+          <rect x="5" y="11" width="6" height="1" fill="#b51f2b"/>
+        </svg>`
+      };
 
-      const DEFAULT_MEMORIES = {
+      const DECO_DAY_25 = `
+        <svg width="42" height="42" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="7" y="1" width="2" height="2" fill="#ffd23f"/>
+          <rect x="6" y="3" width="4" height="2" fill="#2d936c"/>
+          <rect x="4" y="5" width="8" height="3" fill="#2d936c"/>
+          <rect x="2" y="8" width="12" height="4" fill="#1e7554"/>
+          <rect x="6" y="12" width="4" height="3" fill="#7f4f24"/>
+          <rect x="5" y="6" width="1" height="1" fill="#ff5d8f"/>
+          <rect x="10" y="9" width="1" height="1" fill="#ffd23f"/>
+          <rect x="6" y="10" width="1" height="1" fill="#72efdd"/>
+        </svg>
+        <svg width="42" height="42" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="5" y="2" width="6" height="4" fill="#ffffff"/>
+          <rect x="6" y="3" width="1" height="1" fill="#1b435c"/>
+          <rect x="9" y="3" width="1" height="1" fill="#1b435c"/>
+          <rect x="7" y="4" width="3" height="1" fill="#ff7b00"/>
+          <rect x="4" y="6" width="8" height="2" fill="#e63946"/>
+          <rect x="3" y="8" width="10" height="6" fill="#ffffff"/>
+          <rect x="7" y="9" width="2" height="1" fill="#1b435c"/>
+          <rect x="7" y="11" width="2" height="1" fill="#1b435c"/>
+        </svg>
+      `;
+
+      const DECO_DAY_31 = `
+        <div class="pixel-2027" aria-label="2027">
+          <svg width="26" height="34" viewBox="0 0 5 7" shape-rendering="crispEdges">
+            <rect x="0" y="0" width="5" height="1" fill="#ffd23f"/><rect x="4" y="1" width="1" height="2" fill="#ffd23f"/>
+            <rect x="0" y="3" width="5" height="1" fill="#ffd23f"/><rect x="0" y="4" width="1" height="2" fill="#ffd23f"/>
+            <rect x="0" y="6" width="5" height="1" fill="#ffd23f"/>
+          </svg>
+          <svg width="26" height="34" viewBox="0 0 5 7" shape-rendering="crispEdges">
+            <rect x="0" y="0" width="5" height="1" fill="#ffffff"/><rect x="0" y="6" width="5" height="1" fill="#ffffff"/>
+            <rect x="0" y="1" width="1" height="5" fill="#ffffff"/><rect x="4" y="1" width="1" height="5" fill="#ffffff"/>
+          </svg>
+          <svg width="26" height="34" viewBox="0 0 5 7" shape-rendering="crispEdges">
+            <rect x="0" y="0" width="5" height="1" fill="#7fd3fa"/><rect x="4" y="1" width="1" height="2" fill="#7fd3fa"/>
+            <rect x="0" y="3" width="5" height="1" fill="#7fd3fa"/><rect x="0" y="4" width="1" height="2" fill="#7fd3fa"/>
+            <rect x="0" y="6" width="5" height="1" fill="#7fd3fa"/>
+          </svg>
+          <svg width="26" height="34" viewBox="0 0 5 7" shape-rendering="crispEdges">
+            <rect x="0" y="0" width="5" height="1" fill="#ffd23f"/><rect x="4" y="1" width="1" height="2" fill="#ffd23f"/>
+            <rect x="3" y="3" width="1" height="2" fill="#ffd23f"/><rect x="2" y="5" width="1" height="2" fill="#ffd23f"/>
+          </svg>
+        </div>
+      `;
+
+      // Datos originales con tus textos y las 15 fotos conectadas desde GitHub
+      const DEFAULT_DAYS = {
         25: {
-          title: "¡Feliz Navidad!",
-          text: "Hoy comienza este pequeño regalo que preparé para despedir el 2026. Y qué mejor que empezar recordando el inicio del año. Te acuerdas cuando fuimos a ver los pingüinos? Fue un día muy especial, porque después de tanto tiempo te subiste a un bote y conociste animales que nunca habías tenido la oportunidad de ver. Quizás nunca imaginaste vivir una experiencia así conmigo y tu hermanita☺, pero lo hiciste, y ahora forma parte de esos recuerdos bonitos que nos dejó el año. Y fue una buena manera de comenzar el 2026. ❤️‍🔥",
-          images: []
+          title: '¡Feliz Navidad!',
+          text: `Hoy comienza este pequeño regalo que preparé para despedir el 2026. Y qué mejor que empezar recordando el inicio del año. Te acuerdas cuando fuimos a ver los pingüinos? Fue un día muy especial, porque después de tanto tiempo te subiste a un bote y conociste animales que nunca habías tenido la oportunidad de ver. Quizás nunca imaginaste vivir una experiencia así conmigo y tu hermanita☺, pero lo hiciste, y ahora forma parte de esos recuerdos bonitos que nos dejó el año. Y fue una buena manera de comenzar el 2026. ❤️‍🔥`,
+          images: ['dia25-1.jpg', 'dia25-2.jpg', 'dia25-3.jpg']
         },
         26: {
-          title: "La música siempre acompaña",
-          text: "Si estamos haciendo un recap del año, no hay que olvidar el resumen de Spotify. Quizás fue un poquito triste la noticia de que Feid y Karol G se separaron, pero eso no impidió que ambos siguieran acompañándote con su música. Y hay gustos que no se abandona, como Arjona que sigue firme entre los clásicos de siempre😎. Al final, la música dice mucho de nosotros, y nos recuerda quiénes somos. Así que siempre hay que reconocer a esos artistas que, año tras año, siguen formando parte de nuestra historia. ❤️‍🩹",
-          images: []
+          title: 'La música siempre acompaña',
+          text: `Si estamos haciendo un recap del año, no hay que olvidar el resumen de Spotify. Quizás fue un poquito triste la noticia de que Feid y Karol G se separaron, pero eso no impidió que ambos siguieran acompañándote con su música. Y hay gustos que no se abandona, como Arjona que sigue firme entre los clásicos de siempre😎. Al final, la música dice mucho de nosotros, y nos recuerda quiénes somos. Así que siempre hay que reconocer a esos artistas que, año tras año, siguen formando parte de nuestra historia. ❤️‍🩹`,
+          images: ['dia26-1.jpeg', 'dia26-2.jpeg']
         },
         27: {
-          title: "Un viaje albiceleste",
-          text: "Una de las experiencias más bonitas de este año seguramente fue ir a Argentina. Esos días con la tía Karina, visitando lugares preciosos, sitios icónicos y descubriendo otro país. Y el \"Bueno dale\" que se te quedó después del viaje jajajajajaja. Viajar es una de esas cosas que nos deja recuerdos lindos, y más cuando podemos vivirlos con gente querida. Reírnos, conocer lugares nuevos y olvidarnos un ratito de las preocupaciones del trabajo o del hogar. Porque al final, lo bonito no es solamente conocer otro país, sino recordar con quién lo hiciste y todo lo que viviste allí.",
-          images: []
+          title: 'Un viaje albiceleste',
+          text: `Una de las experiencias más bonitas de este año seguramente fue ir a Argentina. Esos días con la tía Karina, visitando lugares preciosos, sitios icónicos y descubriendo otro país. Y el "Bueno dale" que se te quedó después del viaje jajajajajaja. Viajar es una de esas cosas que nos deja recuerdos lindos, y más cuando podemos vivirlos con gente querida. Reírnos, conocer lugares nuevos y olvidarnos un ratito de las preocupaciones del trabajo o del hogar. Porque al final, lo bonito no es solamente conocer otro país, sino recordar con quién lo hiciste y todo lo que viviste allí.`,
+          images: ['dia27-1.jpg', 'dia27-2.jpg', 'dia27-3.jpg', 'dia27-4.jpg']
         },
         28: {
-          title: "Gustitos del esfuerzo",
-          text: "Siendo sinceros, lo material también nos hace felices y no nos hace materialista (guiño de cuando te lo pregunté). Es bonito poder trabajar, darse algunos gustitos y conseguir esas cosas que tanto queríamos, como tu auto y el jaifon 18 granada 😁. Cosas que significa disfrutar de los frutos de tu propio esfuerzo de vez en cuando. Porque detrás de esas compras hay ganas, tiempo y, muchas veces, mucha paciencia para conseguirlas. Así que hay que agradecer cuando podemos darnos esos pequeños gustos.❣️",
-          images: []
+          title: 'Gustitos del esfuerzo',
+          text: `Siendo sinceros, lo material también nos hace felices y no nos hace materialista (guiño de cuando te lo pregunté). Es bonito poder trabajar, darse algunos gustitos y conseguir esas cosas que tanto queríamos, como tu auto y el jaifon 18 granada 😁. Cosas que significa disfrutar de los frutos de tu propio esfuerzo de vez en cuando. Porque detrás de esas compras hay ganas, tiempo y, muchas veces, mucha paciencia para conseguirlas. Así que hay que agradecer cuando podemos darnos esos pequeños gustos.❣️`,
+          images: ['dia28-1.jpeg', 'dia28-2.jpeg']
         },
         29: {
-          title: "Cumpleaños",
-          text: "Uno de los días más importantes del año es nuestro cumpleaños. Un año más de vida o uno menos (Es broma jajajajajaj). Es bonito tener un día para compartir con nuestros familiares, comer cositas ricas, recibir regalitos y ser el centro de atención, aunque sea por unas horas. A veces no llegamos a esa fecha en nuestro mejor momento, pero siempre podemos reir ese día y recordarnos lo importantes que somos. Finalmente, más que cumplir años, se trata de celebrar que seguimos compartiendo la vida con las personas que queremos. ❤️",
-          images: []
+          title: 'Cumpleaños',
+          text: `Uno de los días más importantes del año es nuestro cumpleaños. Un año más de vida o uno menos (Es broma jajajajajaj). Es bonito tener un día para compartir con nuestros familiares, comer cositas ricas, recibir regalitos y ser el centro de atención, aunque sea por unas horas. A veces no llegamos a esa fecha en nuestro mejor momento, pero siempre podemos reir ese día y recordarnos lo importantes que somos. Finalmente, más que cumplir años, se trata de celebrar que seguimos compartiendo la vida con las personas que queremos. ❤️`,
+          images: ['dia29-1.jpg']
         },
         30: {
-          title: "Ratos conmigo",
-          text: "Los ratitos que hemos compartido jugando o viendo películas son de esos recuerdos que quizás parecen sencillos, pero que terminan significando mucho. Nuestras partidas de Catan, el trencito y últimamente Coffee Rush o tal vez cuando leas esto sea el Carcassonne (escribo esto 16/12, así que no tengo idea 🥹). También están las películas, en el cine o en casa, y esas escenas que consiguen sacarnos una lagrimita, como «Jessie estuvo aquí» en Toy Story. Gracias por regalarme tantos de esos ratitos y por acompañarme. ❤️",
-          images: []
+          title: 'Ratos conmigo',
+          text: `Los ratitos que hemos compartido jugando o viendo películas son de esos recuerdos que quizás parecen sencillos, pero que terminan significando mucho. Nuestras partidas de Catan, el trencito y últimamente Coffee Rush o tal vez cuando leas esto sea el Carcassonne (escribo esto 16/12, así que no tengo idea 🥹). También están las películas, en el cine o en casa, y esas escenas que consiguen sacarnos una lagrimita, como «Jessie estuvo aquí» en Toy Story. Gracias por regalarme tantos de esos ratitos y por acompañarme. ❤️`,
+          images: ['dia30-1.jpg']
         },
         31: {
-          title: "Navidad",
-          text: "El último hermoso recuerdo del año seguramente.\n\n16/12: Esto lo escribo antes de que llegue Navidad, así que todavía no sé cómo será ese día, pero seguramente será uno de los momentos más bonitos para cerrar el año. Es una fecha que esperamos. porque nos reunirnos con nuestros seres queridos, compartir, darnos regalos y disfrutar de estar juntos. Y esos regalitos nos recuerdan que: somos personas especiales para alguien y que se toman un momento para pensar en nosotros. 💗",
-          images: []
+          title: 'Navidad',
+          text: `El último hermoso recuerdo del año seguramente. 
+
+16/12: Esto lo escribo antes de que llegue Navidad, así que todavía no sé cómo será ese día, pero seguramente será uno de los momentos más bonitos para cerrar el año. Es una fecha que esperamos. porque nos reunirnos con nuestros seres queridos, compartir, darnos regalos y disfrutar de estar juntos. Y esos regalitos nos recuerdan que: somos personas especiales para alguien y que se toman un momento para pensar en nosotros. 💗`,
+          images: ['dia31-1.jpeg', 'dia31-2.jpg']
         }
       };
 
-      /* Íconos Pixel Art por día */
-      function getDayPixelIcon(day, sizeClass = "w-8 h-8") {
-        if (day === 25) {
-          return `<svg class="${sizeClass} pixel-art" viewBox="0 0 12 12" role="img" aria-label="Hielo pixel art">
-            <rect x="2" y="2" width="8" height="8" fill="#7cb8dc"/>
-            <rect x="3" y="1" width="6" height="1" fill="#5d92b5"/>
-            <rect x="3" y="10" width="6" height="1" fill="#5d92b5"/>
-            <rect x="1" y="3" width="1" height="6" fill="#5d92b5"/>
-            <rect x="10" y="3" width="1" height="6" fill="#5d92b5"/>
-            <rect x="3" y="3" width="6" height="6" fill="#b8e2f8"/>
-            <rect x="3" y="3" width="4" height="1" fill="#ffffff"/>
-            <rect x="3" y="4" width="2" height="2" fill="#ffffff"/>
-            <rect x="7" y="7" width="2" height="2" fill="#8cc4e6"/>
-            <rect x="6" y="8" width="1" height="1" fill="#ffffff"/>
-          </svg>`;
-        }
-        if (day === 26) {
-          return `<svg class="${sizeClass} pixel-art" viewBox="0 0 12 12" role="img" aria-label="Música pixel art">
-            <rect x="4" y="2" width="6" height="2" fill="#5d92b5"/>
-            <rect x="4" y="4" width="1" height="5" fill="#5d92b5"/>
-            <rect x="9" y="4" width="1" height="4" fill="#5d92b5"/>
-            <rect x="2" y="8" width="3" height="2" fill="#7cb8dc"/>
-            <rect x="7" y="7" width="3" height="2" fill="#7cb8dc"/>
-            <rect x="3" y="8" width="1" height="1" fill="#ffffff"/>
-            <rect x="8" y="7" width="1" height="1" fill="#ffffff"/>
-          </svg>`;
-        }
-        if (day === 27) {
-          return `<svg class="${sizeClass} pixel-art" viewBox="0 0 12 10" role="img" aria-label="Bandera Argentina pixel art">
-            <rect x="1" y="1" width="10" height="8" fill="#5d92b5"/>
-            <rect x="2" y="2" width="8" height="2" fill="#74b9e8"/>
-            <rect x="2" y="4" width="8" height="2" fill="#ffffff"/>
-            <rect x="2" y="6" width="8" height="2" fill="#74b9e8"/>
-            <rect x="5" y="4" width="2" height="2" fill="#f2c45a"/>
-          </svg>`;
-        }
-        if (day === 28) {
-          return `<svg class="${sizeClass} pixel-art" viewBox="0 0 12 12" role="img" aria-label="Moneda dorada pixel art">
-            <rect x="3" y="1" width="6" height="10" fill="#c79535"/>
-            <rect x="1" y="3" width="10" height="6" fill="#c79535"/>
-            <rect x="2" y="2" width="8" height="8" fill="#f7d674"/>
-            <rect x="3" y="3" width="6" height="6" fill="#e8b84b"/>
-            <rect x="4" y="2" width="4" height="1" fill="#fff3b8"/>
-            <rect x="5" y="4" width="2" height="4" fill="#fff3b8"/>
-            <rect x="6" y="3" width="1" height="1" fill="#fff3b8"/>
-            <rect x="5" y="8" width="1" height="1" fill="#fff3b8"/>
-          </svg>`;
-        }
-        if (day === 29) {
-          return `<svg class="${sizeClass} pixel-art" viewBox="0 0 12 12" role="img" aria-label="Pastel de cumpleaños pixel art">
-            <rect x="5" y="1" width="2" height="2" fill="#f7c85c"/>
-            <rect x="5" y="3" width="2" height="2" fill="#e28fa1"/>
-            <rect x="2" y="5" width="8" height="2" fill="#ffffff"/>
-            <rect x="2" y="7" width="8" height="3" fill="#f3b6c3"/>
-            <rect x="2" y="8" width="8" height="1" fill="#e28fa1"/>
-            <rect x="1" y="10" width="10" height="1" fill="#a8cbe0"/>
-            <rect x="3" y="6" width="1" height="1" fill="#f3b6c3"/>
-            <rect x="8" y="6" width="1" height="1" fill="#f3b6c3"/>
-          </svg>`;
-        }
-        if (day === 30) {
-          return `<svg class="${sizeClass} pixel-art" viewBox="0 0 12 12" role="img" aria-label="Corazón pixel art">
-            <rect x="2" y="2" width="3" height="1" fill="#d97b91"/>
-            <rect x="7" y="2" width="3" height="1" fill="#d97b91"/>
-            <rect x="1" y="3" width="10" height="3" fill="#e894a8"/>
-            <rect x="2" y="6" width="8" height="2" fill="#e894a8"/>
-            <rect x="3" y="8" width="6" height="1" fill="#e894a8"/>
-            <rect x="4" y="9" width="4" height="1" fill="#d97b91"/>
-            <rect x="5" y="10" width="2" height="1" fill="#d97b91"/>
-            <rect x="2" y="3" width="2" height="2" fill="#f9cfd8"/>
-          </svg>`;
-        }
-        return `<svg class="${sizeClass} pixel-art" viewBox="0 0 12 12" role="img" aria-label="Esfera navideña pixel art">
-          <rect x="5" y="1" width="2" height="1" fill="#c79535"/>
-          <rect x="4" y="2" width="4" height="1" fill="#f2c45a"/>
-          <rect x="3" y="3" width="6" height="1" fill="#d96c82"/>
-          <rect x="2" y="4" width="8" height="5" fill="#e28fa1"/>
-          <rect x="3" y="9" width="6" height="1" fill="#d96c82"/>
-          <rect x="4" y="10" width="4" height="1" fill="#c45c72"/>
-          <rect x="2" y="6" width="8" height="1" fill="#f7d674"/>
-          <rect x="3" y="4" width="2" height="1" fill="#ffffff"/>
-          <rect x="3" y="5" width="1" height="1" fill="#ffffff"/>
-        </svg>`;
-      }
+      let daysData = loadData();
+      let adminMode = false;
+      let activeDay = null;
+      let currentSlide = 0;
 
-      function normalizeImages(mem) {
-        if (!mem) return [];
-        if (Array.isArray(mem.images)) {
-          return mem.images.filter((u) => typeof u === "string" && u.trim().length > 0);
-        }
-        if (typeof mem.image === "string" && mem.image.trim().length > 0) {
-          return [mem.image.trim()];
-        }
-        return [];
-      }
-
-      function loadLocalMemories() {
-        const base = JSON.parse(JSON.stringify(DEFAULT_MEMORIES));
+      function loadData() {
         try {
-          const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            DAYS.forEach((d) => {
-              if (parsed[d]) {
-                base[d] = {
-                  title: parsed[d].title || base[d].title,
-                  text: parsed[d].text ?? base[d].text,
-                  images: normalizeImages(parsed[d])
-                };
-              }
-            });
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            const merged = {};
+            for (let d = 25; d <= 31; d++) {
+              merged[d] = {
+                title: (parsed[d] && typeof parsed[d].title === 'string') ? parsed[d].title : DEFAULT_DAYS[d].title,
+                text: (parsed[d] && typeof parsed[d].text === 'string') ? parsed[d].text : DEFAULT_DAYS[d].text,
+                images: (parsed[d] && Array.isArray(parsed[d].images) && parsed[d].images.length > 0)
+                  ? parsed[d].images
+                  : [...DEFAULT_DAYS[d].images]
+              };
+            }
+            return merged;
           }
-        } catch (err) {
-          // localStorage no disponible
-        }
-        return base;
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_DAYS));
       }
 
-      function saveLocalMemories(data) {
+      function saveData() {
         try {
-          window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(data));
-          return true;
-        } catch (err) {
-          return false;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(daysData));
+        } catch (e) {
+          showToast('No se pudo guardar en este navegador (posible límite de espacio).');
         }
       }
 
-      let memories = loadLocalMemories();
-      let openedDays = new Set();
-      let isTestMode = false;
-      let currentViewDay = null;
-      let currentViewImages = [];
-      let currentViewImageIndex = 0;
-      let currentEditDay = 25;
-      let pendingImages = [];
-
-      /* Referencias DOM */
-      const calendarGrid = document.getElementById("calendarGrid");
-      const chileClockEl = document.getElementById("chileClock");
-      const testModeBanner = document.getElementById("testModeBanner");
-      const editBadgeText = document.getElementById("editBadgeText");
-
-      const secretHeartBtn = document.getElementById("secretHeartBtn");
-      const exitTestModeBtn = document.getElementById("exitTestModeBtn");
-
-      const authModal = document.getElementById("authModal");
-      const closeAuthModalBtn = document.getElementById("closeAuthModalBtn");
-      const authForm = document.getElementById("authForm");
-      const secretCodeInput = document.getElementById("secretCodeInput");
-      const authError = document.getElementById("authError");
-
-      const memoryModal = document.getElementById("memoryModal");
-      const closeMemoryModalBtn = document.getElementById("closeMemoryModalBtn");
-      const modalPixelIcon = document.getElementById("modalPixelIcon");
-      const modalDayBadge = document.getElementById("modalDayBadge");
-      const modalSpecialTag = document.getElementById("modalSpecialTag");
-      const modalTitle = document.getElementById("modalTitle");
-      const modalImageWrap = document.getElementById("modalImageWrap");
-      const modalImage = document.getElementById("modalImage");
-      const modalImageCounter = document.getElementById("modalImageCounter");
-      const prevImageBtn = document.getElementById("prevImageBtn");
-      const nextImageBtn = document.getElementById("nextImageBtn");
-      const modalImageDots = document.getElementById("modalImageDots");
-      const modalText = document.getElementById("modalText");
-      const christmasDecorWrap = document.getElementById("christmasDecorWrap");
-      const newYear2027DecorWrap = document.getElementById("newYear2027DecorWrap");
-      const replayEffectBtn = document.getElementById("replayEffectBtn");
-      const editFromMemoryBtn = document.getElementById("editFromMemoryBtn");
-
-      const lightboxModal = document.getElementById("lightboxModal");
-      const lightboxImage = document.getElementById("lightboxImage");
-      const closeLightboxBtn = document.getElementById("closeLightboxBtn");
-
-      const editModal = document.getElementById("editModal");
-      const closeEditModalBtn = document.getElementById("closeEditModalBtn");
-      const cancelEditBtn = document.getElementById("cancelEditBtn");
-      const editDayTabs = document.getElementById("editDayTabs");
-      const editForm = document.getElementById("editForm");
-      const editTitleInput = document.getElementById("editTitleInput");
-      const editTextInput = document.getElementById("editTextInput");
-      const editImageFile = document.getElementById("editImageFile");
-      const editImageUrlInput = document.getElementById("editImageUrlInput");
-      const addImageUrlBtn = document.getElementById("addImageUrlBtn");
-      const editImagesCount = document.getElementById("editImagesCount");
-      const editImagePreviewWrap = document.getElementById("editImagePreviewWrap");
-      const editImagePreviewGrid = document.getElementById("editImagePreviewGrid");
-      const saveMemoryBtn = document.getElementById("saveMemoryBtn");
-
-      const toast = document.getElementById("toast");
-      const toastText = document.getElementById("toastText");
-
-      function showToast(msg) {
-        toastText.textContent = msg;
-        toast.classList.remove("hidden");
-        clearTimeout(window.__toastTimer);
-        window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
+      function getChileParts() {
+        const now = new Date();
+        const fmt = new Intl.DateTimeFormat('es-CL', {
+          timeZone: 'America/Santiago',
+          year: 'numeric',
+          month: 'numeric',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        });
+        const parts = {};
+        fmt.formatToParts(now).forEach(p => { parts[p.type] = p.value; });
+        return {
+          now,
+          year: parseInt(parts.year, 10),
+          month: parseInt(parts.month, 10),
+          day: parseInt(parts.day, 10),
+          hour: parts.hour,
+          minute: parts.minute,
+          second: parts.second
+        };
       }
 
-      /* Hora exacta de Chile (America/Santiago) */
-      function getChileNowParts() {
-        try {
-          const formatter = new Intl.DateTimeFormat("en-CA", {
-            timeZone: TIMEZONE,
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: false
-          });
-          const parts = {};
-          for (const p of formatter.formatToParts(new Date())) {
-            parts[p.type] = Number(p.value);
-          }
-          if (parts.hour === 24) parts.hour = 0;
-          return parts;
-        } catch (err) {
-          const d = new Date();
-          return {
-            year: d.getFullYear(),
-            month: d.getMonth() + 1,
-            day: d.getDate(),
-            hour: d.getHours(),
-            minute: d.getMinutes(),
-            second: d.getSeconds()
-          };
-        }
+      function isDayUnlocked(dayNum, cp) {
+        if (adminMode) return true;
+        if (cp.year > 2026) return true;
+        if (cp.year === 2026 && cp.month === 12 && cp.day >= dayNum) return true;
+        return false;
       }
 
-      function getChileWallClockMs() {
-        const p = getChileNowParts();
-        return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+      function getCountdownText(dayNum) {
+        // Medianoche Chile (-03:00 en diciembre)
+        const target = new Date(`2026-12-${String(dayNum).padStart(2, '0')}T00:00:00-03:00`).getTime();
+        const diff = target - Date.now();
+        if (diff <= 0) return '¡Ya disponible!';
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        if (d > 0) return `Faltan ${d}d ${h}h ${m}m`;
+        return `Faltan ${h}h ${m}m ${s}s`;
       }
 
-      function getTargetChileMs(day) {
-        return Date.UTC(YEAR, 11, day, 0, 0, 0);
-      }
+      function renderClockAndGrid() {
+        const cp = getChileParts();
+        const clockEl = document.getElementById('chile-clock');
+        clockEl.textContent = `Hora de Chile: ${cp.day}/${cp.month}/${cp.year} · ${cp.hour}:${cp.minute}:${cp.second}`;
 
-      function isDayUnlocked(day) {
-        if (isTestMode) return true;
-        return getChileWallClockMs() >= getTargetChileMs(day);
-      }
+        const grid = document.getElementById('calendar-grid');
+        grid.innerHTML = '';
 
-      function formatCountdown(ms) {
-        const totalSec = Math.max(0, Math.floor(ms / 1000));
-        const d = Math.floor(totalSec / 86400);
-        const h = Math.floor((totalSec % 86400) / 3600);
-        const m = Math.floor((totalSec % 3600) / 60);
-        const s = totalSec % 60;
-        const pad = (n) => String(n).padStart(2, "0");
-        return `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
-      }
+        for (let d = 25; d <= 31; d++) {
+          const unlocked = isDayUnlocked(d, cp);
+          const item = daysData[d];
+          const card = document.createElement('div');
+          card.className = `day-card ${unlocked ? '' : 'locked'} ${d === 31 ? 'day-31' : ''}`;
 
-      function updateChileClockUI() {
-        const p = getChileNowParts();
-        const pad = (n) => String(n).padStart(2, "0");
-        chileClockEl.textContent = `${pad(p.day)}/${pad(p.month)}/${p.year} · ${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)}`;
-      }
-
-      /* Renderizado de las 7 cajitas */
-      function renderCalendar() {
-        const nowMs = getChileWallClockMs();
-        calendarGrid.innerHTML = "";
-
-        DAYS.forEach((day) => {
-          const unlocked = isDayUnlocked(day);
-          const remaining = getTargetChileMs(day) - nowMs;
-          const mem = memories[day] || DEFAULT_MEMORIES[day];
-          const photoCount = normalizeImages(mem).length;
-
-          const card = document.createElement("button");
-          card.type = "button";
-          card.className = [
-            "advent-card text-left w-full rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] bg-white/90 hover:bg-white cursor-pointer relative overflow-hidden",
-            unlocked ? "advent-card-unlocked" : "",
-            day === 31 ? "sm:col-span-2 lg:col-span-1" : ""
-          ].join(" ");
-
-          const badgeText = day === 25 ? "Navidad" : day === 31 ? "Año Nuevo" : "Diciembre";
+          const photoCount = item.images ? item.images.length : 0;
+          const badgeHtml = photoCount > 0 ? `<span class="photo-badge">📷 ${photoCount}</span>` : '';
 
           card.innerHTML = `
-            <div class="flex items-start justify-between gap-2 mb-4">
-              <div>
-                <span class="block font-display text-[11px] font-semibold uppercase tracking-wider text-frostDeep mb-0.5">${badgeText}</span>
-                <span class="font-display text-4xl font-bold leading-none text-slateCold">${day}</span>
-              </div>
-              <div class="w-12 h-12 rounded-2xl bg-frostLight border border-frostBorder flex items-center justify-center shrink-0">
-                ${getDayPixelIcon(day, "w-7 h-7")}
-              </div>
-            </div>
-
-            <div class="space-y-2 mt-auto">
-              ${unlocked ? `
-                <div class="font-display text-sm font-semibold text-slateCold truncate">${mem.title || "Recuerdo listo"}</div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5 text-xs font-bold text-frostDeep bg-frostLight px-3 py-1 rounded-full border border-frostBorder">
-                    ${openedDays.has(day) ? "Ver de nuevo" : "Abrir recuerdo"}
-                  </span>
-                  ${photoCount > 0 ? `<span class="text-[11px] font-bold text-slateCold/70">${photoCount} ${photoCount === 1 ? "foto" : "fotos"}</span>` : ""}
-                </div>
-              ` : `
-                <div class="text-xs font-bold text-slateCold/70">Se abre en:</div>
-                <div data-countdown-day="${day}" class="font-display text-base font-semibold text-frostDeep bg-frostLight/80 px-3 py-1.5 rounded-xl border border-frostBorder/70 inline-block">
-                  ${formatCountdown(remaining)}
-                </div>
-              `}
+            ${badgeHtml}
+            <div class="day-num">Día ${d}</div>
+            <div class="pixel-icon-wrap">${PIXEL_ICONS[d]}</div>
+            <div class="card-title">${unlocked ? escapeHtml(item.title) : '🔒 Sorpresa'}</div>
+            <div class="card-status ${unlocked ? 'unlocked' : ''}">
+              ${unlocked ? 'Abrir recuerdo ✨' : getCountdownText(d)}
             </div>
           `;
 
-          card.addEventListener("click", () => {
-            if (isDayUnlocked(day)) {
-              openMemoryModal(day);
-            } else {
-              showToast(`Este día se abre el ${day} de diciembre a las 00:00 hrs`);
+          card.addEventListener('click', () => {
+            if (!unlocked) {
+              showToast(`El día ${d} aún no se desbloquea (${getCountdownText(d)}).`);
+              return;
             }
+            openDayModal(d);
           });
 
-          calendarGrid.appendChild(card);
-        });
+          grid.appendChild(card);
+        }
       }
 
-      function updateCountdownsOnly() {
-        updateChileClockUI();
-        const nowMs = getChileWallClockMs();
-        DAYS.forEach((day) => {
-          const el = document.querySelector(`[data-countdown-day="${day}"]`);
-          if (el) {
-            const rem = getTargetChileMs(day) - nowMs;
-            if (rem <= 0 && !isTestMode) {
-              renderCalendar();
-            } else {
-              el.textContent = formatCountdown(rem);
-            }
-          }
-        });
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
-      /* Galería / Carrusel */
-      function renderModalGallery() {
-        const count = currentViewImages.length;
-        if (count === 0) {
-          modalImageWrap.classList.add("hidden");
+      function openDayModal(dayNum) {
+        activeDay = dayNum;
+        currentSlide = 0;
+        const item = daysData[dayNum];
+
+        document.getElementById('modal-icon-wrap').innerHTML = PIXEL_ICONS[dayNum];
+        document.getElementById('modal-date').textContent = `${dayNum} de Diciembre · 2026`;
+        document.getElementById('modal-title').textContent = item.title;
+        document.getElementById('modal-text').textContent = item.text;
+
+        const decoEl = document.getElementById('modal-special-deco');
+        if (dayNum === 25) {
+          decoEl.innerHTML = DECO_DAY_25;
+          decoEl.style.display = 'flex';
+          triggerEffect('snow');
+        } else if (dayNum === 31) {
+          decoEl.innerHTML = DECO_DAY_31;
+          decoEl.style.display = 'flex';
+          triggerEffect('fireworks');
+        } else {
+          decoEl.innerHTML = '';
+          decoEl.style.display = 'none';
+          triggerEffect('confetti');
+        }
+
+        renderCarousel();
+
+        const editorBox = document.getElementById('editor-box');
+        if (adminMode) {
+          editorBox.classList.add('show');
+          document.getElementById('edit-title').value = item.title;
+          document.getElementById('edit-text').value = item.text;
+          document.getElementById('edit-files').value = '';
+        } else {
+          editorBox.classList.remove('show');
+        }
+
+        document.getElementById('day-modal').classList.add('open');
+      }
+
+      function renderCarousel() {
+        const area = document.getElementById('modal-carousel-area');
+        const imgs = (daysData[activeDay] && daysData[activeDay].images) ? daysData[activeDay].images : [];
+
+        if (imgs.length === 0) {
+          area.innerHTML = `<div class="carousel"><div class="empty-photo-note">Sin fotos cargadas para este día.</div></div>`;
           return;
         }
-        modalImageWrap.classList.remove("hidden");
-        currentViewImageIndex = ((currentViewImageIndex % count) + count) % count;
-        modalImage.src = currentViewImages[currentViewImageIndex];
 
-        if (count > 1) {
-          modalImageCounter.textContent = `${currentViewImageIndex + 1} / ${count}`;
-          modalImageCounter.classList.remove("hidden");
-          prevImageBtn.classList.remove("hidden");
-          nextImageBtn.classList.remove("hidden");
-          modalImageDots.classList.remove("hidden");
-          modalImageDots.innerHTML = "";
-          currentViewImages.forEach((_, idx) => {
-            const dot = document.createElement("button");
-            dot.type = "button";
-            dot.className = "h-2 rounded-full transition-all " + (
-              idx === currentViewImageIndex ? "w-5 bg-frostDeep" : "w-2 bg-frostBorder hover:bg-frostDeep/60"
-            );
-            dot.addEventListener("click", () => {
-              currentViewImageIndex = idx;
-              renderModalGallery();
+        if (currentSlide >= imgs.length) currentSlide = 0;
+        if (currentSlide < 0) currentSlide = imgs.length - 1;
+
+        const dotsHtml = imgs.length > 1
+          ? `<div class="carousel-dots">${imgs.map((_, i) => `<button class="dot ${i === currentSlide ? 'active' : ''}" data-idx="${i}" type="button"></button>`).join('')}</div>`
+          : '';
+
+        const arrowsHtml = imgs.length > 1
+          ? `<button class="carousel-btn prev" id="car-prev" type="button">‹</button>
+             <button class="carousel-btn next" id="car-next" type="button">›</button>`
+          : '';
+
+        area.innerHTML = `
+          <div class="carousel">
+            <div class="carousel-img-wrap" id="car-zoom">
+              <img src="${imgs[currentSlide]}" alt="Foto día ${activeDay}" />
+            </div>
+            ${arrowsHtml}
+            <div class="carousel-counter">${currentSlide + 1} / ${imgs.length}</div>
+            ${dotsHtml}
+          </div>
+        `;
+
+        document.getElementById('car-zoom').addEventListener('click', () => {
+          document.getElementById('lightbox-img').src = imgs[currentSlide];
+          document.getElementById('lightbox').classList.add('open');
+        });
+
+        if (imgs.length > 1) {
+          document.getElementById('car-prev').addEventListener('click', () => {
+            currentSlide--;
+            renderCarousel();
+          });
+          document.getElementById('car-next').addEventListener('click', () => {
+            currentSlide++;
+            renderCarousel();
+          });
+          area.querySelectorAll('.dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+              currentSlide = parseInt(dot.dataset.idx, 10);
+              renderCarousel();
             });
-            modalImageDots.appendChild(dot);
           });
-        } else {
-          modalImageCounter.classList.add("hidden");
-          prevImageBtn.classList.add("hidden");
-          nextImageBtn.classList.add("hidden");
-          modalImageDots.classList.add("hidden");
         }
       }
 
-      function openMemoryModal(day) {
-        currentViewDay = day;
-        openedDays.add(day);
-        const mem = memories[day] || DEFAULT_MEMORIES[day];
-
-        modalPixelIcon.innerHTML = getDayPixelIcon(day, "w-7 h-7");
-        modalDayBadge.textContent = `${day} DE DICIEMBRE`;
-
-        if (day === 25) {
-          modalSpecialTag.textContent = "NAVIDAD";
-          modalSpecialTag.classList.remove("hidden");
-          christmasDecorWrap.classList.remove("hidden");
-          newYear2027DecorWrap.classList.add("hidden");
-        } else if (day === 31) {
-          modalSpecialTag.textContent = "AÑO NUEVO";
-          modalSpecialTag.classList.remove("hidden");
-          christmasDecorWrap.classList.add("hidden");
-          newYear2027DecorWrap.classList.remove("hidden");
-        } else {
-          modalSpecialTag.classList.add("hidden");
-          christmasDecorWrap.classList.add("hidden");
-          newYear2027DecorWrap.classList.add("hidden");
-        }
-
-        modalTitle.textContent = mem.title || `Recuerdo del ${day} de diciembre`;
-        modalText.textContent = mem.text || "Sin texto aún para este día.";
-
-        currentViewImages = normalizeImages(mem);
-        currentViewImageIndex = 0;
-        renderModalGallery();
-
-        editFromMemoryBtn.classList.toggle("hidden", !isTestMode);
-        memoryModal.classList.remove("hidden");
-        memoryModal.classList.add("flex");
-        renderCalendar();
-        triggerEffectForDay(day);
-      }
-
-      function closeMemoryModal() {
-        memoryModal.classList.add("hidden");
-        memoryModal.classList.remove("flex");
-      }
-
-      function openAuthModal() {
-        if (isTestMode) {
-          openEditModal(currentEditDay);
-          return;
-        }
-        secretCodeInput.value = "";
-        authError.classList.add("hidden");
-        authModal.classList.remove("hidden");
-        authModal.classList.add("flex");
-        setTimeout(() => secretCodeInput.focus(), 100);
-      }
-
-      function closeAuthModal() {
-        authModal.classList.add("hidden");
-        authModal.classList.remove("flex");
-      }
-
-      function enableTestAndEditMode() {
-        isTestMode = true;
-        testModeBanner.classList.remove("hidden");
-        editBadgeText.classList.remove("hidden");
-        renderCalendar();
-        showToast("Modo Prueba y Edición activado");
-      }
-
-      function disableTestAndEditMode() {
-        isTestMode = false;
-        testModeBanner.classList.add("hidden");
-        editBadgeText.classList.add("hidden");
-        closeEditModal();
-        renderCalendar();
-        showToast("Modo Prueba desactivado");
-      }
-
-      function renderEditTabs() {
-        editDayTabs.innerHTML = "";
-        DAYS.forEach((day) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = day;
-          btn.className = [
-            "font-display font-semibold text-xs px-3 py-1.5 rounded-xl border-2 transition",
-            day === currentEditDay
-              ? "bg-frostDeep text-white border-frostDeep"
-              : "bg-frostLight text-slateCold border-frostBorder hover:bg-frostBase"
-          ].join(" ");
-          btn.addEventListener("click", () => loadDayIntoEditor(day));
-          editDayTabs.appendChild(btn);
-        });
-      }
-
-      function loadDayIntoEditor(day) {
-        currentEditDay = day;
-        renderEditTabs();
-        const mem = memories[day] || DEFAULT_MEMORIES[day];
-        editTitleInput.value = mem.title || "";
-        editTextInput.value = mem.text || "";
-        pendingImages = [...normalizeImages(mem)];
-        editImageUrlInput.value = "";
-        editImageFile.value = "";
-        updateEditorImagePreview();
-      }
-
-      function updateEditorImagePreview() {
-        const count = pendingImages.length;
-        editImagesCount.textContent = count === 1 ? "1 foto" : `${count} fotos`;
-        editImagePreviewGrid.innerHTML = "";
-
-        if (count === 0) {
-          editImagePreviewWrap.classList.add("hidden");
-          return;
-        }
-        editImagePreviewWrap.classList.remove("hidden");
-
-        pendingImages.forEach((src, index) => {
-          const item = document.createElement("div");
-          item.className = "relative rounded-xl overflow-hidden border-2 border-frostBorder/70 bg-white shadow-sm";
-          item.innerHTML = `
-            <img src="${src}" alt="Foto ${index + 1}" class="w-full h-24 object-cover" />
-            <span class="absolute top-1 left-1 bg-slateCold/80 text-white font-display font-semibold text-[10px] px-1.5 py-0.5 rounded-md">${index + 1}</span>
-            <button type="button" data-action="remove" title="Quitar foto" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-pastelRose hover:bg-[#d37388] text-white font-bold text-xs flex items-center justify-center shadow">×</button>
-            ${count > 1 ? `
-              <div class="flex items-center justify-between bg-frostLight px-1.5 py-1 border-t border-frostBorder/40">
-                <button type="button" data-action="left" ${index === 0 ? "disabled" : ""} class="text-xs font-bold text-slateCold disabled:opacity-30 px-1.5 hover:text-frostDeep">←</button>
-                <button type="button" data-action="right" ${index === count - 1 ? "disabled" : ""} class="text-xs font-bold text-slateCold disabled:opacity-30 px-1.5 hover:text-frostDeep">→</button>
-              </div>
-            ` : ""}
-          `;
-          item.querySelector('[data-action="remove"]').addEventListener("click", () => {
-            pendingImages.splice(index, 1);
-            updateEditorImagePreview();
-          });
-          const leftBtn = item.querySelector('[data-action="left"]');
-          if (leftBtn) leftBtn.addEventListener("click", () => {
-            if (index > 0) {
-              [pendingImages[index - 1], pendingImages[index]] = [pendingImages[index], pendingImages[index - 1]];
-              updateEditorImagePreview();
-            }
-          });
-          const rightBtn = item.querySelector('[data-action="right"]');
-          if (rightBtn) rightBtn.addEventListener("click", () => {
-            if (index < pendingImages.length - 1) {
-              [pendingImages[index + 1], pendingImages[index]] = [pendingImages[index], pendingImages[index + 1]];
-              updateEditorImagePreview();
-            }
-          });
-          editImagePreviewGrid.appendChild(item);
-        });
-      }
-
-      function openEditModal(day = 25) {
-        loadDayIntoEditor(day);
-        editModal.classList.remove("hidden");
-        editModal.classList.add("flex");
-      }
-
-      function closeEditModal() {
-        editModal.classList.add("hidden");
-        editModal.classList.remove("flex");
-      }
-
-      function compressImageFile(file, maxWidth = 820, quality = 0.65) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onerror = reject;
-          reader.onload = () => {
-            const img = new Image();
-            img.onerror = reject;
-            img.onload = () => {
-              const scale = Math.min(1, maxWidth / img.width);
-              const canvas = document.createElement("canvas");
-              canvas.width = Math.round(img.width * scale);
-              canvas.height = Math.round(img.height * scale);
-              const ctx = canvas.getContext("2d");
-              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-              resolve(canvas.toDataURL("image/jpeg", quality));
-            };
-            img.src = reader.result;
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      /* Eventos */
-      secretHeartBtn.addEventListener("click", openAuthModal);
-      exitTestModeBtn.addEventListener("click", disableTestAndEditMode);
-      closeAuthModalBtn.addEventListener("click", closeAuthModal);
-      closeMemoryModalBtn.addEventListener("click", closeMemoryModal);
-      closeEditModalBtn.addEventListener("click", closeEditModal);
-      cancelEditBtn.addEventListener("click", closeEditModal);
-
-      memoryModal.addEventListener("click", (e) => { if (e.target === memoryModal) closeMemoryModal(); });
-      authModal.addEventListener("click", (e) => { if (e.target === authModal) closeAuthModal(); });
-      editModal.addEventListener("click", (e) => { if (e.target === editModal) closeEditModal(); });
-
-      prevImageBtn.addEventListener("click", () => {
-        if (currentViewImages.length > 1) {
-          currentViewImageIndex -= 1;
-          renderModalGallery();
-        }
-      });
-
-      nextImageBtn.addEventListener("click", () => {
-        if (currentViewImages.length > 1) {
-          currentViewImageIndex += 1;
-          renderModalGallery();
-        }
-      });
-
-      modalImage.addEventListener("click", () => {
-        if (currentViewImages[currentViewImageIndex]) {
-          lightboxImage.src = currentViewImages[currentViewImageIndex];
-          lightboxModal.classList.remove("hidden");
-          lightboxModal.classList.add("flex");
-        }
-      });
-
-      closeLightboxBtn.addEventListener("click", () => {
-        lightboxModal.classList.add("hidden");
-        lightboxModal.classList.remove("flex");
-      });
-
-      lightboxModal.addEventListener("click", (e) => {
-        if (e.target === lightboxModal) {
-          lightboxModal.classList.add("hidden");
-          lightboxModal.classList.remove("flex");
-        }
-      });
-
-      replayEffectBtn.addEventListener("click", () => {
-        if (currentViewDay) triggerEffectForDay(currentViewDay);
-      });
-
-      editFromMemoryBtn.addEventListener("click", () => {
-        closeMemoryModal();
-        openEditModal(currentViewDay || 25);
-      });
-
-      authForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (secretCodeInput.value.trim() === SECRET_CODE) {
-          closeAuthModal();
-          enableTestAndEditMode();
-          openEditModal(currentEditDay);
-        } else {
-          authError.classList.remove("hidden");
-        }
-      });
-
-      editImageFile.addEventListener("change", async (e) => {
-        const files = Array.from(e.target.files || []);
-        if (!files.length) return;
-        try {
-          showToast(`Optimizando ${files.length} ${files.length === 1 ? "foto" : "fotos"}...`);
-          for (const file of files) {
-            const compressed = await compressImageFile(file);
-            pendingImages.push(compressed);
-          }
-          editImageFile.value = "";
-          updateEditorImagePreview();
-        } catch (err) {
-          showToast("No se pudo cargar alguna imagen");
-        }
-      });
-
-      addImageUrlBtn.addEventListener("click", () => {
-        const val = editImageUrlInput.value.trim();
-        if (val.startsWith("http://") || val.startsWith("https://")) {
-          pendingImages.push(val);
-          editImageUrlInput.value = "";
-          updateEditorImagePreview();
-          showToast("Foto agregada ✨");
-        } else {
-          showToast("Ingresa una URL válida (https://...)");
-        }
-      });
-
-      editImageUrlInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          addImageUrlBtn.click();
-        }
-      });
-
-      editForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const updated = {
-          title: editTitleInput.value.trim() || `Recuerdo del ${currentEditDay} de diciembre`,
-          text: editTextInput.value.trim(),
-          images: [...pendingImages]
-        };
-        memories[currentEditDay] = updated;
-        const ok = saveLocalMemories(memories);
-        renderCalendar();
-        showToast(ok ? `Día ${currentEditDay} guardado ✨` : "Espacio lleno en el navegador (reduce el tamaño de las fotos)");
-      });
-
-      /* Efectos Especiales (Nieve, Confeti, Fuegos Artificiales) */
-      const canvas = document.getElementById("effectsCanvas");
-      const ctx = canvas.getContext("2d");
+      // Efectos visuales en canvas (nieve, confeti, fuegos artificiales)
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
       let particles = [];
-      let animFrameId = null;
-      let activeEffectUntil = 0;
-      let activeMode = null;
-
-      const CONFETTI_PALETTE = [
-        "#9ecae8", "#f3b6c3", "#f7dfb6", "#a8d5ba",
-        "#d5c6f2", "#ffd1b3", "#c6e2f6", "#ffffff"
-      ];
+      let fxTimer = null;
 
       function resizeCanvas() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
       }
-      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
 
-      function spawnConfettiBurst(count, originX, originY, spread) {
-        const fromCenter = originX !== null && originY !== null;
-        for (let i = 0; i < count; i++) {
-          const angle = fromCenter ? Math.random() * Math.PI * 2 : Math.PI * 0.5 + (Math.random() - 0.5) * 1.1;
-          const speed = fromCenter ? (Math.random() * 7 + 3.5) * (spread || 1) : Math.random() * 3.2 + 2.2;
-          particles.push({
-            type: "confetti",
-            x: fromCenter ? originX : Math.random() * canvas.width,
-            y: fromCenter ? originY : -20 - Math.random() * canvas.height * 0.35,
-            w: Math.random() * 9 + 6,
-            h: Math.random() * 5 + 4,
-            vx: fromCenter ? Math.cos(angle) * speed : (Math.random() - 0.5) * 2.4,
-            vy: fromCenter ? Math.sin(angle) * speed - 2.2 : speed,
-            rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.24,
-            color: CONFETTI_PALETTE[Math.floor(Math.random() * CONFETTI_PALETTE.length)],
-            alpha: 1,
-            decay: Math.random() * 0.004 + 0.0025
-          });
-        }
-      }
-
-      function triggerEffectForDay(day) {
-        if (day === 25) {
-          activeMode = "snow";
-          activeEffectUntil = performance.now() + 12000;
-          for (let i = 0; i < 120; i++) {
+      function triggerEffect(type) {
+        particles = [];
+        if (type === 'snow') {
+          for (let i = 0; i < 60; i++) {
             particles.push({
-              type: "snow",
+              type: 'snow',
               x: Math.random() * canvas.width,
-              y: Math.random() * -canvas.height * 0.8,
-              r: Math.random() * 4.5 + 2.5,
-              vx: (Math.random() - 0.5) * 1.1,
-              vy: Math.random() * 2 + 1.1,
-              color: Math.random() > 0.35 ? "#ffffff" : "#d9ecfa",
-              alpha: Math.random() * 0.3 + 0.7
+              y: Math.random() * -canvas.height,
+              r: 2 + Math.random() * 4,
+              vy: 1.5 + Math.random() * 2.5,
+              vx: -0.6 + Math.random() * 1.2,
+              alpha: 0.7 + Math.random() * 0.3
             });
           }
-          spawnConfettiBurst(90, canvas.width * 0.5, canvas.height * 0.35, 1.05);
-          ensureAnimLoop();
-        } else if (day === 31) {
-          activeMode = "fireworks";
-          activeEffectUntil = performance.now() + 12000;
-          spawnFireworkBurst(canvas.width * 0.25, canvas.height * 0.26);
-          spawnFireworkBurst(canvas.width * 0.75, canvas.height * 0.24);
-          spawnFireworkBurst(canvas.width * 0.5, canvas.height * 0.18);
-          spawnConfettiBurst(140, canvas.width * 0.5, canvas.height * 0.3, 1.3);
-          spawnConfettiBurst(80, null, null, 1);
-          ensureAnimLoop();
-        } else {
-          activeMode = "sparkles";
-          activeEffectUntil = performance.now() + 6500;
-          for (let i = 0; i < 65; i++) {
+        } else if (type === 'confetti') {
+          const colors = ['#ffb3c6', '#a8dadc', '#ffd166', '#bde0fe', '#caffbf'];
+          for (let i = 0; i < 70; i++) {
             particles.push({
-              type: "sparkle",
+              type: 'confetti',
               x: Math.random() * canvas.width,
-              y: Math.random() * canvas.height * 0.85,
-              r: Math.random() * 6 + 3,
-              vy: -(Math.random() * 0.9 + 0.25),
-              color: CONFETTI_PALETTE[Math.floor(Math.random() * CONFETTI_PALETTE.length)],
-              alpha: 1,
-              decay: Math.random() * 0.012 + 0.006
+              y: -20 - Math.random() * 200,
+              w: 6 + Math.random() * 6,
+              h: 6 + Math.random() * 6,
+              vy: 2.5 + Math.random() * 3,
+              vx: -1.5 + Math.random() * 3,
+              color: colors[i % colors.length],
+              rot: Math.random() * Math.PI
             });
           }
-          spawnConfettiBurst(110, canvas.width * 0.5, canvas.height * 0.35, 1.1);
-          spawnConfettiBurst(60, null, null, 1);
-          ensureAnimLoop();
-        }
-      }
-
-      function spawnFireworkBurst(x, y) {
-        const count = 75;
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
-          const speed = Math.random() * 6.2 + 2.2;
-          particles.push({
-            type: "firework",
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            r: Math.random() * 3.8 + 2.2,
-            color: CONFETTI_PALETTE[Math.floor(Math.random() * CONFETTI_PALETTE.length)],
-            alpha: 1,
-            decay: Math.random() * 0.011 + 0.007
-          });
-        }
-      }
-
-      let lastBurst = 0;
-      let lastConfettiWave = 0;
-      function ensureAnimLoop() {
-        if (animFrameId) return;
-        const loop = (now) => {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-          if (activeMode === "snow" && now < activeEffectUntil && Math.random() < 0.65) {
-            particles.push({
-              type: "snow",
-              x: Math.random() * canvas.width,
-              y: -10,
-              r: Math.random() * 4.5 + 2.2,
-              vx: (Math.random() - 0.5) * 1.1,
-              vy: Math.random() * 1.9 + 0.95,
-              color: Math.random() > 0.35 ? "#ffffff" : "#d9ecfa",
-              alpha: 0.92
-            });
-          }
-
-          if (activeMode === "fireworks" && now < activeEffectUntil && now - lastBurst > 580) {
-            lastBurst = now;
-            spawnFireworkBurst(
-              canvas.width * (0.14 + Math.random() * 0.72),
-              canvas.height * (0.12 + Math.random() * 0.36)
-            );
-            if (Math.random() > 0.35) spawnConfettiBurst(26, null, null, 1);
-          }
-
-          if (activeMode === "sparkles" && now < activeEffectUntil && now - lastConfettiWave > 1400) {
-            lastConfettiWave = now;
-            spawnConfettiBurst(22, null, null, 1);
-          }
-
-          for (let i = particles.length - 1; i >= 0; i--) {
-            const p = particles[i];
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.alpha);
-            ctx.fillStyle = p.color;
-
-            if (p.type === "snow") {
-              p.x += p.vx + Math.sin(now * 0.002 + i) * 0.45;
-              p.y += p.vy;
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.r * 0.65, 0, Math.PI * 2);
-              ctx.fill();
-              if (p.y > canvas.height + 14) particles.splice(i, 1);
-            } else if (p.type === "confetti") {
-              p.x += p.vx;
-              p.y += p.vy;
-              p.vy += 0.085;
-              p.vx *= 0.992;
-              p.rot += p.vrot;
-              p.alpha -= p.decay;
-              ctx.translate(p.x, p.y);
-              ctx.rotate(p.rot);
-              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-              if (p.y > canvas.height + 24 || p.alpha <= 0) particles.splice(i, 1);
-            } else if (p.type === "firework") {
-              p.x += p.vx;
-              p.y += p.vy;
-              p.vy += 0.045;
-              p.alpha -= p.decay;
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.r * 0.6, 0, Math.PI * 2);
-              ctx.fill();
-              if (p.alpha <= 0) particles.splice(i, 1);
-            } else if (p.type === "sparkle") {
-              p.y += p.vy;
-              p.alpha -= p.decay;
-              ctx.translate(p.x, p.y);
-              ctx.beginPath();
-              ctx.moveTo(0, -p.r);
-              ctx.quadraticCurveTo(0, 0, p.r, 0);
-              ctx.quadraticCurveTo(0, 0, 0, p.r);
-              ctx.quadraticCurveTo(0, 0, -p.r, 0);
-              ctx.quadraticCurveTo(0, 0, 0, -p.r);
-              ctx.fill();
-              if (p.alpha <= 0) particles.splice(i, 1);
+        } else if (type === 'fireworks') {
+          const colors = ['#ffd166', '#72efdd', '#ff8fab', '#ffffff', '#8ecae6'];
+          for (let b = 0; b < 4; b++) {
+            const cx = canvas.width * (0.2 + b * 0.2);
+            const cy = canvas.height * (0.2 + (b % 2) * 0.16);
+            for (let i = 0; i < 32; i++) {
+              const ang = (Math.PI * 2 * i) / 32;
+              const spd = 2 + Math.random() * 4.5;
+              particles.push({
+                type: 'spark',
+                x: cx,
+                y: cy,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                color: colors[(i + b) % colors.length],
+                alpha: 1,
+                life: 70 + Math.random() * 40
+              });
             }
-            ctx.restore();
           }
+        }
 
-          if (particles.length > 0 || now < activeEffectUntil) {
-            animFrameId = requestAnimationFrame(loop);
-          } else {
-            animFrameId = null;
-            activeMode = null;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-          }
-        };
-        animFrameId = requestAnimationFrame(loop);
+        if (!fxTimer) {
+          animateFx();
+        }
       }
 
-      /* Arranque inmediato */
-      updateChileClockUI();
-      renderCalendar();
-      setInterval(updateCountdownsOnly, 1000);
+      function animateFx() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          if (p.type === 'snow') {
+            p.x += p.vx;
+            p.y += p.vy;
+            ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === 'confetti') {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += 0.08;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          } else if (p.type === 'spark') {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.05;
+            p.life--;
+            p.alpha = Math.max(0, p.life / 90);
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = p.alpha;
+            ctx.fillRect(p.x, p.y, 4, 4);
+            ctx.globalAlpha = 1;
+          }
+        });
+
+        particles = particles.filter(p => {
+          if (p.type === 'spark') return p.life > 0;
+          return p.y < canvas.height + 30;
+        });
+
+        if (particles.length > 0) {
+          fxTimer = requestAnimationFrame(animateFx);
+        } else {
+          fxTimer = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+      }
+
+      // Eventos UI
+      document.getElementById('close-day-modal').addEventListener('click', () => {
+        document.getElementById('day-modal').classList.remove('open');
+      });
+      document.getElementById('day-modal').addEventListener('click', e => {
+        if (e.target.id === 'day-modal') e.target.classList.remove('open');
+      });
+
+      document.getElementById('lightbox-close').addEventListener('click', () => {
+        document.getElementById('lightbox').classList.remove('open');
+      });
+      document.getElementById('lightbox').addEventListener('click', e => {
+        if (e.target.id === 'lightbox') e.target.classList.remove('open');
+      });
+
+      document.getElementById('heart-btn').addEventListener('click', () => {
+        if (adminMode) {
+          showToast('El modo prueba/edición ya está activo.');
+          return;
+        }
+        document.getElementById('pin-input').value = '';
+        document.getElementById('pin-modal').classList.add('open');
+        setTimeout(() => document.getElementById('pin-input').focus(), 100);
+      });
+
+      document.getElementById('close-pin-modal').addEventListener('click', () => {
+        document.getElementById('pin-modal').classList.remove('open');
+      });
+
+      function checkPin() {
+        const val = document.getElementById('pin-input').value.trim();
+        if (val === SECRET_CODE) {
+          adminMode = true;
+          document.getElementById('pin-modal').classList.remove('open');
+          document.getElementById('heart-btn').classList.add('active');
+          document.getElementById('admin-banner').classList.add('show');
+          renderClockAndGrid();
+          showToast('Modo prueba y edición activado ✨');
+        } else {
+          showToast('Código incorrecto');
+        }
+      }
+
+      document.getElementById('pin-submit').addEventListener('click', checkPin);
+      document.getElementById('pin-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') checkPin();
+      });
+
+      document.getElementById('exit-admin-btn').addEventListener('click', () => {
+        adminMode = false;
+        document.getElementById('heart-btn').classList.remove('active');
+        document.getElementById('admin-banner').classList.remove('show');
+        renderClockAndGrid();
+        showToast('Saliste del modo prueba');
+      });
+
+      document.getElementById('reset-local-btn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        daysData = JSON.parse(JSON.stringify(DEFAULT_DAYS));
+        renderClockAndGrid();
+        showToast('Textos y fotos restaurados al original.');
+      });
+
+      document.getElementById('save-edit-btn').addEventListener('click', () => {
+        if (!activeDay) return;
+        daysData[activeDay].title = document.getElementById('edit-title').value;
+        daysData[activeDay].text = document.getElementById('edit-text').value;
+        saveData();
+        document.getElementById('modal-title').textContent = daysData[activeDay].title;
+        document.getElementById('modal-text').textContent = daysData[activeDay].text;
+        renderClockAndGrid();
+        showToast('Cambios guardados en este navegador.');
+      });
+
+      document.getElementById('clear-photos-btn').addEventListener('click', () => {
+        if (!activeDay) return;
+        daysData[activeDay].images = [...DEFAULT_DAYS[activeDay].images];
+        currentSlide = 0;
+        saveData();
+        renderCarousel();
+        renderClockAndGrid();
+        showToast('Fotos restauradas a las del repositorio.');
+      });
+
+      document.getElementById('edit-files').addEventListener('change', e => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length || !activeDay) return;
+        files.forEach(file => {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            daysData[activeDay].images.push(ev.target.result);
+            saveData();
+            renderCarousel();
+            renderClockAndGrid();
+          };
+          reader.readAsDataURL(file);
+        });
+        showToast('Fotos agregadas localmente.');
+      });
+
+      renderClockAndGrid();
+      setInterval(renderClockAndGrid, 1000);
     })();
   </script>
 </body>
